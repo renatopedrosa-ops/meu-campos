@@ -2,7 +2,7 @@
 
 Plataforma de estudos para estudantes universitários, pensada para o celular. Reúne resumos, exercícios com correção comentada, flashcards, casos práticos e organização da rotina em um só lugar.
 
-**Acesse o site:** https://renatopedrosa-ops.github.io/meu-campos/ (depois de ativar o GitHub Pages, veja abaixo).
+**Acesse o site:** https://renatopedrosa-ops.github.io/meu-campos/
 
 ## Equipe
 
@@ -46,17 +46,3 @@ O site traz conteúdo de exemplo de quatro cursos: Odontologia, Direito, Enferma
 - Sem instalação, sem servidor e sem banco de dados
 - O progresso do aluno fica salvo no próprio navegador (`localStorage`)
 - Layout mobile-first, com tema claro e escuro automático
-
-## Como usar
-
-**Pelo navegador:** abra o `index.html` em qualquer navegador.
-
-**Publicar com GitHub Pages:**
-1. No repositório, vá em **Settings → Pages**.
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Selecione a branch `main` e a pasta `/ (root)` e clique em **Save**.
-4. Em cerca de 1 minuto o site estará no ar no endereço mostrado na página. É esse link que você manda pelo WhatsApp.
-
-## Aviso
-
-Conteúdo de apoio para estudo, em versão de protótipo. Confira sempre na bibliografia indicada pelo professor de cada disciplina.
