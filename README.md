@@ -2,7 +2,7 @@
 
 Plataforma de estudos para estudantes universitários, pensada para o celular. Reúne resumos, exercícios com correção comentada, flashcards, casos práticos e organização da rotina em um só lugar.
 
-**Acesse o site:** depois de ativar o GitHub Pages (veja abaixo), o endereço será `https://<seu-usuario>.github.io/meu-campus/`.
+**Acesse o site:** https://renatopedrosa-ops.github.io/meu-campos/ (depois de ativar o GitHub Pages, veja abaixo).
 
 ## Equipe
 
