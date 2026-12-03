@@ -11,6 +11,7 @@ Plataforma de estudos para estudantes universitários, pensada para o celular. R
 | Túlio Barbosa de Souza | 01903086 |
 | Kaua da Silva Melo | 01875354 |
 | Carlos Eduardo Vieira de Carvalho | 01707600 |
+| Renato Pedrosa | 01892670 |
 
 ## O problema
 
