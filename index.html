@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Campus</title>
+<meta name="description" content="Estude pelo celular: resumos, exercícios comentados, flashcards e agenda.">
+<style>
+/* VOICE everyday: app de estudo simples, como os portais do aluno, para abrir pelo WhatsApp
+   IDEA um app de celular: uma coluna, botões grandes, barra de menu embaixo
+   PICTURE a tela inicial com 4 botões grandes (Estudar, Treinar, Memorizar, Organizar)
+   COLOUR fundo claro, azul forte no topo e nos botões, amarelo para destaque
+   TYPE fonte do sistema (carrega rápido no 4G), pesos 400 a 700
+   LAYOUT coluna única de até 640px, no celular e no computador */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0e1320);--card:light-dark(#fff,#161d2e);--ink:light-dark(#172033,#eef2fa);--mut:light-dark(#5d6880,#9eabc4);--line:light-dark(#dfe5ef,#2a3550);--blue:light-dark(#1c47c9,#7ea2ff);--top:light-dark(#1c47c9,#14275e);--soft:light-dark(#eaf0ff,#1b2950);--yel:#ffcf33;--ok:light-dark(#0b7a4b,#4fd69a);--okbg:light-dark(#e4f6ed,#11301f);--bad:light-dark(#c0322a,#ff8f86);--badbg:light-dark(#fdecea,#3a1717)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2}
+h1{font-size:26px}
+h2{font-size:19px;margin:24px 0 10px}
+p{margin:0 0 8px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--top);color:#fff}
+header .in{max-width:640px;margin:0 auto;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--yel);display:grid;place-items:center;color:#14275e;font-style:normal;font-weight:800}
+header select{margin-left:auto;background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:6px 8px;font-size:16px;min-height:40px;max-width:170px}
+header select option{color:#172033}
+main{max-width:640px;margin:0 auto;padding:20px 16px 110px}
+.sub{color:var(--mut);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{display:grid;gap:10px}
+.big button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:76px}
+.big button:hover{border-color:var(--blue)}
+.big .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.big .ic svg{width:24px;height:24px}
+.big b{display:block;font-size:18px}
+.big small{color:var(--mut);font-size:14px;line-height:1.35;display:block}
+.prog{display:flex;justify-content:space-between;gap:8px;margin-top:16px;color:var(--mut);font-size:14px}
+.prog b{color:var(--blue);font-size:18px;display:block;white-space:nowrap}
+.list{display:grid;gap:8px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:56px;font-weight:600}
+.list button span{color:var(--blue);font-size:20px}
+.back{border:0;background:none;color:var(--blue);font-weight:600;padding:6px 0;min-height:44px;margin-bottom:4px}
+.top{display:grid;gap:8px}
+.top details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.top summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:52px;align-items:center}
+.top summary::-webkit-details-marker{display:none}
+.top summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+.top details[open] summary::after{content:"–"}
+.top details p{padding:0 16px 14px;margin:0}
+.tip{background:var(--soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px}
+.tip b{color:var(--blue)}
+#dente{width:100%;height:auto;display:block}
+#dente [data-k]{cursor:pointer}
+#dente path.on,#dente rect.on{stroke:#1c47c9;stroke-width:3}
+#r-lig.on{stroke:#ffcf33!important;stroke-width:14!important}
+#dente .lb text{font:500 17px system-ui,sans-serif;fill:var(--ink)}
+#dente .lb line{stroke:var(--ink);stroke-opacity:.5}
+#dente .lb circle{fill:var(--ink)}
+#dente .lb.on text{font-weight:700;fill:var(--blue)}
+#mi{margin-top:10px}
+.links a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;min-height:48px;align-items:center}
+.links a:last-child{border-bottom:0}
+.links a span{color:var(--blue);white-space:nowrap}
+.fon{margin:0;padding-left:20px}
+.fon li{margin-bottom:6px}
+.qmeta{color:var(--mut);font-size:14px;margin-bottom:6px}
+.qp{font-weight:600;font-size:17px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;min-height:48px}
+.opt span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:13px}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok span{background:var(--ok);color:var(--card)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.no span{background:var(--bad);color:var(--card)}
+.fb{margin-top:12px;padding:14px;border-radius:10px}
+.fb.ok{background:var(--okbg)}
+.fb.no{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px}
+.fb.ok strong{color:var(--ok)}
+.fb.no strong{color:var(--bad)}
+.btn{border:0;background:var(--blue);color:var(--card);border-radius:10px;padding:11px 18px;min-height:46px;font-weight:600}
+.btn.alt{background:none;color:var(--blue);border:1.5px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.field{font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:46px;width:100%}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px 18px;border-radius:16px;background:var(--top);color:#fff}
+.fc .k{font-size:14px;color:#c9d6ff;margin-bottom:8px}
+.fc .fr{font-weight:700;font-size:24px;line-height:1.25}
+.fc .vs{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff44;font-size:17px;color:#e8eeff}
+.fc+.row .btn{flex:1}
+.tm{text-align:center}
+.tm b{display:block;font-size:52px;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums;margin:2px 0}
+.tm .row{justify-content:center}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.item label{flex:1}
+.item small{display:block;color:var(--mut);font-size:13px}
+.item.done label span{text-decoration:line-through;color:var(--mut)}
+.day{flex:none;font-size:13px;font-weight:600;background:var(--soft);color:var(--blue);border-radius:6px;padding:3px 8px}
+.del{flex:none;border:0;background:none;color:var(--mut);width:40px;height:40px;border-radius:8px;font-size:20px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-bottom:8px}
+.add .btn{grid-column:1/-1}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:500;padding:8px 0;min-height:58px;color:var(--mut)}
+nav svg,.big svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--blue);font-weight:700}
+.note{color:var(--mut);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="logo"><i>M</i>Meu Campus</div><select id="curso" aria-label="Seu curso"></select></div></header>
+<main id="main" aria-live="polite"></main>
+<nav aria-label="Menu"><div class="in">
+  <button data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-v="estudar"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg>Estudar</button>
+  <button data-v="treinar"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>Treinar</button>
+  <button data-v="memorizar"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 8v10a3 3 0 0 1-3 3H7"/></svg>Memorizar</button>
+  <button data-v="organizar"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"/></svg>Organizar</button>
+</div></nav>
+<script>
+{
+const CURSOS={
+odonto:{n:'Odontologia',d:[
+ {id:'acp',n:'Anatomia de Cabeça e Pescoço',m:[['Nervo trigêmeo','Tem três ramos: oftálmico (V1), maxilar (V2) e mandibular (V3). O V2 inerva os dentes superiores; o V3, os inferiores.'],['Músculos da mastigação','Masseter, temporal e pterigóideo medial fecham a boca; o pterigóideo lateral faz a protrusão e a abertura. Todos são inervados pelo V3.'],['Glândulas salivares','Parótida (o ducto abre na bochecha, perto do 2º molar superior), submandibular e sublingual (abrem no assoalho da boca).'],['ATM','Une a mandíbula ao osso temporal. O disco articular a divide em dois compartimentos: rotação no de baixo, translação no de cima.']],pr:'Toda anestesia local em Odontologia age sobre algum ramo do trigêmeo.',
+  cs:{p:'Um paciente vai restaurar o dente 46 (primeiro molar inferior direito). Qual nervo precisa ser anestesiado para a polpa desse dente?',o:['Nervo alveolar inferior','Nervo infraorbital','Nervo nasopalatino'],c:0,e:'O alveolar inferior, ramo do V3, inerva todos os dentes inferiores do lado. O paciente sai com o lábio inferior dormente porque o nervo mentual é ramo dele.'},
+  v:[['Nervos cranianos','nervos cranianos anatomia aula'],['Músculos da mastigação em 3D','músculos da mastigação anatomia 3D']],f:['Madeira, M. C. <i>Anatomia da Face</i>.','Netter, F. H. <i>Atlas de Anatomia Humana</i>.'],q:[
+  {p:'Os músculos da mastigação são inervados por qual nervo?',o:['Nervo maxilar (V2)','Nervo mandibular (V3)','Nervo facial (VII)','Nervo hipoglosso (XII)'],c:1,e:'O nervo mandibular é a única divisão do trigêmeo com fibras motoras. O facial cuida da mímica, não da mastigação.'},
+  {p:'Onde o ducto da parótida se abre na boca?',o:['Na carúncula sublingual','No palato mole','Na mucosa da bochecha, na altura do 2º molar superior','No assoalho da boca'],c:2,e:'Ele se abre na papila parotídea, na bochecha. A carúncula sublingual é a saída do ducto da submandibular.'}]},
+ {id:'ad',n:'Anatomia Dental',m:[['Número de dentes','Dentição permanente: 32. Decídua (de leite): 20, sem pré-molares.'],['Notação FDI','Dois números: quadrante + dente. Quadrantes 1 superior direito, 2 superior esquerdo, 3 inferior esquerdo, 4 inferior direito; decíduos de 5 a 8.'],['Ordem dos dentes','Contados da linha média para trás: 1 incisivo central até 8 terceiro molar.'],['Faces do dente','Vestibular, lingual ou palatina, mesial (voltada para a linha média), distal e oclusal ou incisal.']],pr:'No prontuário se usa sempre o número do dente e o lado do paciente, não o seu.',
+  cs:{p:'Uma mãe leva o filho de 6 anos dizendo que nasceu um "dente de leite" novo no fundo da boca, atrás dos outros. O que provavelmente é?',o:['Primeiro molar permanente','Segundo molar decíduo','Terceiro molar'],c:0,e:'O primeiro molar permanente erupciona por volta dos 6 anos, atrás dos decíduos e sem substituir nenhum. Por ser confundido com dente de leite, muitas vezes fica sem o cuidado necessário.'},
+  v:[['Notação dentária FDI','notação dentária FDI odontologia'],['Anatomia dos dentes permanentes','anatomia dental dentes permanentes aula']],f:['Madeira, M. C.; Rizzolo, R. J. C. <i>Anatomia do Dente</i>.','Figún, M. E.; Garino, R. R. <i>Anatomia Odontológica Funcional e Aplicada</i>.'],q:[
+  {p:'Na notação FDI, o dente 36 é o:',o:['Primeiro molar superior direito','Primeiro molar inferior esquerdo','Segundo pré-molar inferior esquerdo','Primeiro molar inferior direito'],c:1,e:'3 = quadrante inferior esquerdo; 6 = primeiro molar.'},
+  {p:'Quantos dentes tem a dentição decídua completa?',o:['20','24','28','32'],c:0,e:'São 5 por quadrante: incisivo central, incisivo lateral, canino, primeiro e segundo molar.'}]},
+ {id:'ho',n:'Histologia Oral',dente:true,m:[['Esmalte','O tecido mais mineralizado do corpo (cerca de 96%), formado pelos ameloblastos. Não se regenera.'],['Dentina','Cerca de 70% mineral, cheia de túbulos, formada pelos odontoblastos durante toda a vida.'],['Polpa','Tecido conjuntivo com vasos e nervos, no centro do dente.'],['Cemento','Recobre a raiz e prende as fibras do ligamento periodontal (fibras de Sharpey).']],pr:'Dentina exposta dói ao frio porque o fluido dos túbulos se move e estimula os nervos da polpa.',
+  cs:{p:'Paciente com retração gengival sente dor rápida ao tomar água gelada, que passa logo. Qual tecido exposto explica isso?',o:['Dentina','Esmalte','Osso alveolar'],c:0,e:'Com a gengiva retraída, a dentina da raiz fica exposta. O frio move o fluido dentro dos túbulos e estimula os nervos da polpa (teoria hidrodinâmica).'},
+  v:[['Histologia do dente','histologia do dente esmalte dentina polpa'],['Periodonto','histologia periodonto ligamento periodontal']],f:['Katchburian, E.; Arana, V. <i>Histologia e Embriologia Oral</i>.','Nanci, A. <i>Ten Cate: Histologia Oral</i>.'],q:[
+  {p:'Qual é o tecido mais mineralizado do corpo humano?',o:['Osso','Dentina','Esmalte','Cemento'],c:2,e:'O esmalte tem cerca de 96% de mineral; a dentina, cerca de 70%.'},
+  {p:'Quais células formam a dentina?',o:['Ameloblastos','Odontoblastos','Cementoblastos','Osteoblastos'],c:1,e:'Os odontoblastos ficam na borda da polpa. Ameloblastos formam o esmalte.'}]}]},
+direito:{n:'Direito',d:[
+ {id:'dc',n:'Direito Constitucional',m:[['Supremacia da Constituição','A Constituição de 1988 é a lei máxima do país: nenhuma norma pode contrariá-la.'],['Fundamentos (art. 1º)','Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político.'],['Separação dos Poderes','Legislativo, Executivo e Judiciário são independentes e harmônicos entre si (art. 2º).'],['Cláusulas pétreas','Art. 60, §4º: forma federativa de Estado; voto direto, secreto, universal e periódico; separação dos Poderes; direitos e garantias individuais.'],['Remédios constitucionais','Habeas corpus, habeas data, mandado de segurança, mandado de injunção e ação popular.']],pr:'Uma proposta de emenda que tenda a abolir uma cláusula pétrea nem pode ser votada pelo Congresso.',
+  cs:{p:'João foi preso e acredita que a prisão é ilegal. Qual remédio constitucional protege a liberdade de locomoção dele?',o:['Habeas corpus','Habeas data','Mandado de injunção'],c:0,e:'O habeas corpus protege quem sofre ou está ameaçado de sofrer violência ou coação na liberdade de ir e vir por ilegalidade ou abuso de poder.'},
+  v:[['Cláusulas pétreas','cláusulas pétreas direito constitucional aula'],['Remédios constitucionais','remédios constitucionais aula']],f:['Constituição Federal de 1988 (texto oficial no site do Planalto).','Lenza, P. <i>Direito Constitucional Esquematizado</i>.','Moraes, A. de. <i>Direito Constitucional</i>.'],q:[
+  {p:'Qual destas NÃO é cláusula pétrea na Constituição de 1988?',o:['Forma federativa de Estado','Separação dos Poderes','Forma republicana de governo','Direitos e garantias individuais'],c:2,e:'O art. 60, §4º, protege a forma federativa, o voto direto, secreto, universal e periódico, a separação dos Poderes e os direitos e garantias individuais. A forma republicana não está nessa lista.'},
+  {p:'Qual remédio garante o acesso a informações sobre a própria pessoa em bancos de dados públicos?',o:['Habeas corpus','Habeas data','Mandado de injunção','Ação popular'],c:1,e:'O habeas data serve para conhecer ou corrigir dados pessoais. O habeas corpus protege a liberdade de locomoção.'}]},
+ {id:'dcv',n:'Direito Civil: Parte Geral',m:[['Início da personalidade','Começa do nascimento com vida; a lei protege desde a concepção os direitos do nascituro (art. 2º do Código Civil).'],['Absolutamente incapazes','Só os menores de 16 anos (art. 3º).'],['Relativamente incapazes','Maiores de 16 e menores de 18; ébrios habituais e viciados em tóxico; quem não puder exprimir sua vontade; e os pródigos (art. 4º).'],['Maioridade','A menoridade acaba aos 18 anos completos (art. 5º).']],pr:'Ato praticado por absolutamente incapaz é nulo; por relativamente incapaz sem assistência, é anulável.',
+  cs:{p:'Pedro, de 17 anos e não emancipado, comprou uma moto a prazo sem assistência dos pais. Como fica esse contrato?',o:['Anulável','Nulo','Válido normalmente'],c:0,e:'Ato de relativamente incapaz sem assistência é anulável (art. 171, I). Se Pedro tivesse menos de 16 anos, o contrato seria nulo (art. 166, I).'},
+  v:[['Personalidade e capacidade civil','personalidade e capacidade civil aula direito civil'],['Incapacidade no Código Civil','absolutamente e relativamente incapazes código civil']],f:['Código Civil, Lei nº 10.406/2002 (texto oficial no site do Planalto).','Tartuce, F. <i>Manual de Direito Civil</i>.','Gonçalves, C. R. <i>Direito Civil Brasileiro</i>, v. 1.'],q:[
+  {p:'Segundo o Código Civil atual, quem é absolutamente incapaz?',o:['Menores de 16 anos','Menores de 18 anos','Pródigos','Ébrios habituais'],c:0,e:'Desde 2016 (Estatuto da Pessoa com Deficiência), só os menores de 16 anos são absolutamente incapazes. Pródigos e ébrios habituais são relativamente incapazes.'},
+  {p:'Quando começa a personalidade civil da pessoa?',o:['Na concepção','No nascimento com vida','No registro de nascimento','Aos 18 anos'],c:1,e:'Começa com o nascimento com vida (art. 2º), mas os direitos do nascituro ficam protegidos desde a concepção.'}]},
+ {id:'dp',n:'Direito Penal: Parte Geral',m:[['Legalidade','Não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal (art. 1º do Código Penal).'],['Conceito de crime','Pela teoria tripartida: fato típico, ilícito e culpável.'],['Excludentes de ilicitude','Estado de necessidade, legítima defesa, estrito cumprimento de dever legal e exercício regular de direito (art. 23).'],['Inimputabilidade por idade','Menores de 18 anos são penalmente inimputáveis (art. 27) e respondem pelo ECA.']],pr:'Na legítima defesa o fato continua típico, mas deixa de ser ilícito; por isso não há crime.',
+  cs:{p:'Ana reage a um assalto à mão armada e fere o assaltante, usando moderadamente os meios necessários. Houve crime?',o:['Não: a legítima defesa exclui a ilicitude','Sim: lesão corporal sem excludente','Não: o fato é atípico'],c:0,e:'O fato continua típico (lesão corporal), mas a legítima defesa (art. 25) afasta a ilicitude. Sem ilicitude, não há crime.'},
+  v:[['Teoria do crime','teoria do crime fato típico ilícito culpável aula'],['Excludentes de ilicitude','excludentes de ilicitude direito penal aula']],f:['Código Penal, Decreto-Lei nº 2.848/1940 (texto oficial no site do Planalto).','Greco, R. <i>Curso de Direito Penal: Parte Geral</i>.','Bitencourt, C. R. <i>Tratado de Direito Penal</i>, v. 1.'],q:[
+  {p:'Qual destas NÃO é excludente de ilicitude do art. 23 do Código Penal?',o:['Legítima defesa','Estado de necessidade','Coação moral irresistível','Exercício regular de direito'],c:2,e:'A coação moral irresistível (art. 22) afasta a culpabilidade, não a ilicitude.'},
+  {p:'Pela teoria tripartida, crime é fato:',o:['Típico e ilícito','Típico, ilícito e culpável','Típico e culpável','Ilícito e punível'],c:1,e:'A teoria tripartida, adotada pela maior parte da doutrina, exige os três elementos.'}]}]},
+enf:{n:'Enfermagem',d:[
+ {id:'fe',n:'Fundamentos de Enfermagem',m:[['Frequência cardíaca','Adulto em repouso: 60 a 100 bpm. Acima, taquicardia; abaixo, bradicardia.'],['Frequência respiratória','Adulto em repouso: 12 a 20 irpm.'],['Temperatura','Axilar normal em torno de 36 a 37,5 °C (os limites variam um pouco entre referências).'],['Saturação de O₂','Esperada em adulto saudável: 95% ou mais.']],pr:'Afira os sinais vitais com o paciente em repouso e registre sempre o horário.',
+  cs:{p:'Paciente adulto em repouso: FC 112 bpm, FR 24 irpm, SpO₂ 97%. O que você registra?',o:['Taquicardia e taquipneia, saturação normal','Bradicardia e bradipneia','Todos os sinais normais'],c:0,e:'FC acima de 100 é taquicardia; FR acima de 20 é taquipneia; 97% de saturação está dentro do esperado. Comunique a alteração à equipe.'},
+  v:[['Aferição de sinais vitais','aferição de sinais vitais enfermagem'],['Técnica de pressão arterial','técnica aferição pressão arterial enfermagem']],f:['Potter, P. A.; Perry, A. G. <i>Fundamentos de Enfermagem</i>.'],q:[
+  {p:'Qual é a frequência respiratória normal de um adulto em repouso?',o:['8 a 10 irpm','12 a 20 irpm','22 a 30 irpm','30 a 40 irpm'],c:1,e:'Abaixo de 12 é bradipneia; acima de 20, taquipneia.'},
+  {p:'Um adulto em repouso com 118 bpm apresenta:',o:['Bradicardia','Frequência normal','Taquicardia','Taquipneia'],c:2,e:'Acima de 100 bpm em repouso é taquicardia. Taquipneia se refere à respiração.'}]},
+ {id:'fa',n:'Farmacologia',m:[['9 certos','Paciente, medicamento, via, hora, dose, registro, orientação, forma e resposta certos.'],['Via endovenosa','Efeito mais rápido, sem etapa de absorção (biodisponibilidade de 100%).'],['Outras vias','Oral, sublingual, intramuscular, subcutânea e intradérmica.'],['Primeira passagem','O remédio por via oral passa pelo fígado antes de chegar à circulação; a via sublingual escapa disso.']],pr:'Antes de administrar, confira a pulseira de identificação, não só o nome falado.',
+  cs:{p:'Dois pacientes com o mesmo sobrenome estão no mesmo quarto. Antes de dar a medicação, o que fazer?',o:['Conferir a pulseira com pelo menos dois identificadores da prescrição','Chamar o paciente pelo sobrenome','Perguntar ao acompanhante qual é o paciente'],c:0,e:'É o "paciente certo": confirme pelo menos dois identificadores, como nome completo e data de nascimento, na pulseira e na prescrição.'},
+  v:[['Os 9 certos da medicação','9 certos da administração de medicamentos'],['Vias de administração','vias de administração de medicamentos enfermagem']],f:['Ministério da Saúde / ANVISA. <i>Protocolo de segurança na prescrição, uso e administração de medicamentos</i>.','Rang, H. P.; Dale, M. M. <i>Farmacologia</i>.','Katzung, B. G. <i>Farmacologia Básica e Clínica</i>.'],q:[
+  {p:'Qual via tem biodisponibilidade de 100% e início de ação mais rápido?',o:['Oral','Intramuscular','Endovenosa','Subcutânea'],c:2,e:'Na via endovenosa o medicamento vai direto para a corrente sanguínea, sem etapa de absorção.'},
+  {p:'Qual destes NÃO faz parte dos 9 certos da medicação?',o:['Paciente certo','Via certa','Marca certa','Hora certa'],c:2,e:'Os 9 certos são paciente, medicamento, via, hora, dose, registro, orientação, forma e resposta. Marca não entra.'}]},
+ {id:'bs',n:'Biossegurança',m:[['5 momentos','Antes de tocar o paciente; antes de procedimento limpo ou asséptico; após risco de exposição a fluidos; após tocar o paciente; após tocar superfícies próximas a ele.'],['Água e sabão ou álcool','Mãos visivelmente sujas: água e sabão (40 a 60 s). Sem sujeira visível: preparação alcoólica (20 a 30 s).'],['Luvas','Não substituem a higiene das mãos.'],['Perfurocortantes','Descartados na caixa rígida própria. Nunca reencapar agulhas.']],pr:'A higiene das mãos é a medida mais simples e eficaz para prevenir infecções relacionadas à assistência.',
+  cs:{p:'Você acabou de aferir a pressão de um paciente e vai até o leito ao lado. Precisa higienizar as mãos?',o:['Sim: após tocar um paciente e antes de tocar o próximo','Não, porque não houve contato com sangue','Só se estiver usando luvas'],c:0,e:'"Após tocar o paciente" e "antes de tocar o paciente" são dois dos 5 momentos. Mesmo sem sangue, as mãos levam microrganismos de um leito para o outro.'},
+  v:[['Higienização das mãos','higienização das mãos técnica OMS'],['5 momentos','5 momentos higiene das mãos']],f:['ANVISA. <i>Segurança do Paciente em Serviços de Saúde: Higienização das Mãos</i>.','Organização Mundial da Saúde. Diretrizes sobre higiene das mãos na assistência à saúde.'],q:[
+  {p:'Quantos são os momentos de higiene das mãos recomendados pela OMS?',o:['3','4','5','6'],c:2,e:'Antes de tocar o paciente, antes de procedimento asséptico, após risco de fluidos, após tocar o paciente e após tocar o ambiente dele.'},
+  {p:'Quando usar água e sabão em vez de álcool?',o:['Sempre, em qualquer situação','Quando as mãos estão visivelmente sujas','Só depois de tirar as luvas','Nunca: o álcool sempre basta'],c:1,e:'Com sujeira visível, o álcool não remove a matéria orgânica. Sem sujeira visível, a preparação alcoólica é a opção preferida.'}]}]},
+adm:{n:'Administração',d:[
+ {id:'tga',n:'Teoria Geral da Administração',m:[['Taylor','Administração Científica: foco nas tarefas e no estudo de tempos e movimentos.'],['Fayol','Teoria Clássica: foco na estrutura; funções de prever, organizar, comandar, coordenar e controlar.'],['Elton Mayo','Relações Humanas: a experiência de Hawthorne mostrou o peso dos fatores sociais na produtividade.'],['PODC','O processo administrativo hoje: planejar, organizar, dirigir e controlar.']],pr:'Em qualquer empresa, o PODC ajuda a dividir um problema: o que planejar, como organizar, quem dirige e como controlar.',
+  cs:{p:'As vendas de uma loja caíram. O gerente define metas para o mês, divide as tarefas da equipe, motiva os vendedores e acompanha os números toda semana. O que ele aplicou?',o:['O ciclo PODC','Só a Administração Científica','Análise SWOT'],c:0,e:'Metas = planejar; dividir tarefas = organizar; motivar = dirigir; acompanhar números = controlar.'},
+  v:[['Teorias da administração','teoria geral da administração resumo aula'],['Experiência de Hawthorne','experiência de Hawthorne Elton Mayo']],f:['Chiavenato, I. <i>Introdução à Teoria Geral da Administração</i>.','Maximiano, A. C. A. <i>Teoria Geral da Administração</i>.'],q:[
+  {p:'A experiência de Hawthorne está ligada a qual abordagem?',o:['Administração Científica','Teoria Clássica','Teoria das Relações Humanas','Teoria da Burocracia'],c:2,e:'Elton Mayo conduziu a experiência e mostrou que fatores sociais e de grupo influenciam a produtividade.'},
+  {p:'Quem definiu as funções de prever, organizar, comandar, coordenar e controlar?',o:['Taylor','Fayol','Mayo','Weber'],c:1,e:'Henri Fayol, na Teoria Clássica. Taylor focava nas tarefas; Weber, na burocracia.'}]},
+ {id:'ct',n:'Contabilidade Básica',m:[['Equação patrimonial','Ativo = Passivo + Patrimônio Líquido.'],['Ativo','Bens e direitos: caixa, estoques, contas a receber.'],['Passivo','Obrigações com terceiros: fornecedores, salários a pagar, empréstimos.'],['Patrimônio Líquido','Recursos dos sócios: capital social e reservas.']],pr:'Todo lançamento mexe nos dois lados da equação, por isso o balanço sempre fecha.',
+  cs:{p:'Uma padaria compra R$ 5 mil em farinha a prazo. O que acontece no balanço?',o:['Estoque (ativo) e fornecedores (passivo) aumentam R$ 5 mil','O caixa diminui R$ 5 mil','O patrimônio líquido diminui R$ 5 mil'],c:0,e:'Compra a prazo não mexe no caixa: entra estoque e nasce uma dívida com o fornecedor. A equação continua equilibrada.'},
+  v:[['Equação patrimonial','equação patrimonial contabilidade básica'],['Ativo e passivo','ativo passivo patrimônio líquido aula']],f:['Marion, J. C. <i>Contabilidade Básica</i>.','Equipe de Professores da FEA/USP. <i>Contabilidade Introdutória</i>.'],q:[
+  {p:'Uma empresa tem Ativo de R$ 100 mil e Passivo de R$ 60 mil. Qual é o Patrimônio Líquido?',o:['R$ 160 mil','R$ 60 mil','R$ 40 mil','R$ 100 mil'],c:2,e:'PL = Ativo − Passivo = 100 − 60 = R$ 40 mil.'},
+  {p:'"Salários a pagar" é uma conta de:',o:['Ativo','Passivo','Patrimônio Líquido','Receita'],c:1,e:'É uma obrigação da empresa com os funcionários, portanto Passivo.'}]},
+ {id:'mk',n:'Marketing',m:[['4 Ps','Produto, preço, praça (distribuição) e promoção (comunicação).'],['Análise SWOT','Forças e fraquezas são internas; oportunidades e ameaças, externas.'],['Segmentação','Dividir o mercado em grupos com necessidades parecidas para escolher o público-alvo.'],['Posicionamento','O lugar que a marca quer ocupar na mente do cliente.']],pr:'Antes de criar um anúncio, defina o público-alvo: é ele que decide canal, preço e mensagem.',
+  cs:{p:'Uma cafeteria descobre que um concorrente grande vai abrir na mesma rua. Na análise SWOT, isso é:',o:['Ameaça','Fraqueza','Oportunidade'],c:0,e:'É um fator externo e negativo, portanto ameaça. Fraqueza seria algo interno da própria cafeteria.'},
+  v:[['4 Ps do marketing','4 Ps do marketing mix aula'],['Análise SWOT','análise SWOT exemplo prático']],f:['Kotler, P.; Keller, K. L. <i>Administração de Marketing</i>.'],q:[
+  {p:'Na análise SWOT, quais são os fatores externos?',o:['Forças e fraquezas','Oportunidades e ameaças','Forças e oportunidades','Fraquezas e ameaças'],c:1,e:'Oportunidades e ameaças vêm do ambiente. Forças e fraquezas são da própria empresa.'},
+  {p:'Nos 4 Ps, "praça" se refere a:',o:['Comunicação e propaganda','Distribuição e pontos de venda','Definição do preço','Embalagem do produto'],c:1,e:'Praça é como o produto chega ao cliente: canais, logística e pontos de venda.'}]}]}};
+
+
+/* corte do dente (Histologia Oral) */
+const DENTE={esmalte:['Esmalte',[205,95],60],dentina:['Dentina',[193,130],112],polpa:['Polpa',[150,150],164],gengiva:['Gengiva',[244,196],212],ligamento:['Lig. periodontal',[209,268],262],cemento:['Cemento',[198,318],312],osso:['Osso alveolar',[250,370],364]};
+const DTX={esmalte:'Camada mais externa da coroa e o tecido mais mineralizado do corpo (cerca de 96%). Formado pelos ameloblastos; não se regenera.',dentina:'Forma o corpo do dente. Cerca de 70% mineral, com túbulos que levam prolongamentos dos odontoblastos.',polpa:'Tecido conjuntivo com vasos e nervos na câmara pulpar e nos canais. Quando inflama (pulpite), pode precisar de tratamento de canal.',gengiva:'Mucosa que envolve o colo do dente. Sulco saudável mede até cerca de 3 mm; sangramento ao sondar indica inflamação.',ligamento:'Tecido fibroso fino entre o cemento e o osso. Prende o dente e amortece a mastigação; é por ele que o dente se move na ortodontia.',cemento:'Recobre a raiz e ancora as fibras do ligamento periodontal (fibras de Sharpey).',osso:'Parte da maxila e da mandíbula que forma os alvéolos. Reabsorve após extração e é destruído na periodontite.'};
+const TOOTH='M96,175 C88,140 82,100 90,72 C96,50 114,40 128,52 C138,62 152,62 162,52 C176,40 200,46 208,72 C216,100 212,140 204,175 C206,240 200,320 186,375 C182,388 168,388 166,375 C166,320 160,260 150,235 C140,260 134,320 134,375 C132,388 118,388 114,375 C100,320 94,240 96,175 Z';
+const denteSVG=()=>`<svg id="dente" viewBox="0 0 490 420" role="img" aria-label="Corte de um molar com suas estruturas"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#efe0c6"/><line x1="0" y1="0" x2="0" y2="9" stroke="#dfc8a2" stroke-width="3"/></pattern><clipPath id="below"><rect x="0" y="212" width="300" height="210"/></clipPath></defs>
+<rect data-k="osso" x="18" y="214" width="264" height="196" rx="6" fill="url(#hatch)" stroke="#d6bf98"/>
+<path id="r-lig" data-k="ligamento" d="${TOOTH}" fill="none" stroke="#f2a6b4" stroke-width="14" stroke-linejoin="round" clip-path="url(#below)" pointer-events="stroke"/>
+<path data-k="gengiva" d="M18,234 L18,196 C46,186 78,172 97,170 C99,190 99,212 100,234 Z" fill="#e8899b" stroke="#d27185"/><path data-k="gengiva" d="M282,234 L282,196 C254,186 222,172 203,170 C201,190 201,212 200,234 Z" fill="#e8899b" stroke="#d27185"/>
+<path data-k="cemento" d="${TOOTH}" fill="#d9b98a" stroke="#b99866"/>
+<path data-k="esmalte" d="M96,175 C88,140 82,100 90,72 C96,50 114,40 128,52 C138,62 152,62 162,52 C176,40 200,46 208,72 C216,100 212,140 204,175 Z" fill="#fbfaf4" stroke="#cdc4b0"/>
+<path data-k="dentina" d="M104,178 C98,145 96,112 104,90 C110,76 122,72 130,80 C140,88 152,88 160,80 C170,72 186,76 192,90 C200,112 198,145 196,178 C198,240 192,318 180,370 C177,378 172,378 171,370 C171,318 164,262 150,245 C136,262 129,318 129,370 C128,378 123,378 120,370 C108,318 102,240 104,178 Z" fill="#f0d9a2" stroke="#d8bb7c"/>
+<path data-k="polpa" d="M116,150 C114,128 120,112 128,112 C134,118 140,124 150,124 C160,124 166,118 172,112 C180,112 186,128 184,150 C182,220 178,300 176,362 L171,362 C172,300 172,230 164,190 C158,182 142,182 136,190 C128,230 128,300 129,362 L124,362 C122,300 118,220 116,150 Z" fill="#d8435c" stroke="#b42f47"/>
+${Object.entries(DENTE).map(([k,[n,p,y]])=>`<g class="lb" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle cx="${p[0]}" cy="${p[1]}" r="3.5"/><line x1="${p[0]}" y1="${p[1]}" x2="300" y2="${y-5}"/><text x="306" y="${y}">${n}</text></g>`).join('')}</svg>`;
+
+
+/* ---------- ESTADO ---------- */
+let S={curso:'odonto',a:{},c:{},t:null,du:null};
+try{const x=JSON.parse(localStorage.getItem('meucampus3'));if(x&&x.a)S=Object.assign(S,x)}catch(e){}
+if(!CURSOS[S.curso])S.curso='odonto';
+const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+if(!Array.isArray(S.t))S.t=[{x:'Revisar a matéria da semana',d:'Seg',ok:true},{x:'Fazer os exercícios da disciplina mais difícil',d:'Ter',ok:false},{x:'Estudar para a prova',d:'Qui',ok:false},{x:'Compromissos pessoais',d:'Sáb',ok:false}];
+if(!Array.isArray(S.du))S.du=[];
+const save=()=>{try{localStorage.setItem('meucampus3',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=()=>CURSOS[S.curso];
+const qid=(d,k)=>S.curso+'-'+d.id+'-'+k;
+const cid=(d,k)=>S.curso+'-'+d.id+'-c'+k;
+let view='inicio',disc=null,qd='',errOnly=false,fd='',fOnly=false,fl=[],fi=0;
+
+$('curso').innerHTML=Object.entries(CURSOS).map(([k,c])=>`<option value="${k}">${c.n}</option>`).join('');
+$('curso').value=S.curso;
+$('curso').onchange=e=>{S.curso=e.target.value;disc=null;qd='';fd='';save();buildCards();render()};
+
+const ICO={estudar:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/>',treinar:'<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/>',memorizar:'<path d="M3 7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 8v10a3 3 0 0 1-3 3H7"/>',organizar:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"/>'};
+const BIG=[['estudar','Estudar','Resumos curtos, imagem interativa, casos práticos e fontes confiáveis'],['treinar','Treinar','Exercícios com correção e explicação na hora'],['memorizar','Memorizar','Flashcards para fixar o conteúdo'],['organizar','Organizar','Agenda da semana, modo foco e caderno de dúvidas']];
+
+/* ---------- QUESTÕES ---------- */
+function quiz(el,items,empty){
+  let i=0,done=false;
+  const draw=()=>{done=false;
+    if(!items.length){el.innerHTML=`<div class="card"><p class="qp" style="margin:0">${empty||'Nenhuma questão aqui.'}</p></div>`;return}
+    if(i>=items.length){const ok=items.filter(it=>S.a[it.id]).length;el.innerHTML=`<div class="card"><p class="qp">Você acertou ${ok} de ${items.length}</p><button class="btn" data-a="re">Fazer de novo</button></div>`;return}
+    const it=items[i],q=it.q;
+    el.innerHTML=`<div class="card"><div class="qmeta">${items.length>1?`Questão ${i+1} de ${items.length} · `:''}${esc(it.d)}</div><p class="qp">${q.p}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><div class="fbx"></div></div>`};
+  el.onclick=e=>{
+    if(e.target.closest('[data-a=re]')){i=0;draw();return}
+    if(e.target.closest('[data-a=nx]')){i++;draw();return}
+    const b=e.target.closest('.opt');if(!b||done)return;done=true;
+    const it=items[i],j=+b.dataset.j,ok=j===it.q.c;if(it.id){S.a[it.id]=ok;save()}
+    el.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const k=+o.dataset.j;if(k===it.q.c)o.classList.add('ok');else if(k===j)o.classList.add('no')});
+    el.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Certo!':'Não foi dessa vez. A correta é a '+'ABCD'[it.q.c]+'.'}</strong>${it.q.e}</div>${items.length>1?`<div class="row"><button class="btn" data-a="nx">${i+1<items.length?'Próxima':'Ver resultado'}</button></div>`:''}`;
+  };
+  draw();
+}
+const itens=list=>list.flatMap(d=>d.q.map((q,k)=>({id:qid(d,k),q,d:d.n})));
+function buildCards(){fl=C().d.filter(d=>!fd||d.id===fd).flatMap(d=>d.m.map((m,k)=>({id:cid(d,k),f:m[0],v:m[1],d:d.n}))).filter(c=>!fOnly||S.c[c.id]!=='sei');fi=0}
+const discSel=(id,val)=>`<select class="field" id="${id}" aria-label="Disciplina"><option value="">Todas as disciplinas</option>${C().d.map(d=>`<option value="${d.id}"${val===d.id?' selected':''}>${d.n}</option>`).join('')}</select>`;
+
+/* ---------- TELAS ---------- */
+const V={
+inicio(){
+  const ids=C().d.flatMap(d=>d.q.map((q,k)=>qid(d,k))),f=ids.filter(id=>id in S.a),ok=f.filter(id=>S.a[id]).length;
+  const cards=C().d.flatMap(d=>d.m.map((m,k)=>cid(d,k))).filter(id=>S.c[id]==='sei').length;
+  return `<h1>Olá! O que vamos fazer hoje?</h1><p class="sub">${C().n}. Escolha uma opção:</p>
+  <div class="big">${BIG.map(b=>`<button data-go="${b[0]}"><span class="ic"><svg viewBox="0 0 24 24">${ICO[b[0]]}</svg></span><span><b>${b[1]}</b><small>${b[2]}</small></span></button>`).join('')}</div>
+  <div class="card prog"><div><b>${f.length}/${ids.length}</b>questões</div><div><b>${f.length?Math.round(ok/f.length*100)+'%':'–'}</b>acertos</div><div><b>${cards}</b>cards fixados</div><div><b>${S.t.filter(t=>t.ok).length}/${S.t.length}</b>tarefas</div></div>`},
+estudar(){
+  if(!disc)return `<h1>Estudar</h1><p class="sub">Escolha a disciplina.</p><div class="list">${C().d.map(d=>`<button data-d="${d.id}">${d.n}<span>›</span></button>`).join('')}</div>`;
+  const d=disc;
+  return `<button class="back" data-back>‹ Disciplinas</button><h1>${d.n}</h1>
+  <h2>Resumo</h2><p class="sub" style="margin-top:-4px">Toque em cada tópico para abrir.</p><div class="top">${d.m.map((m,i)=>`<details${i===0?' open':''}><summary>${m[0]}</summary><p>${m[1]}</p></details>`).join('')}</div>
+  ${d.dente?`<h2>Imagem interativa</h2><div class="card">${denteSVG()}<div id="mi"></div></div>`:''}
+  <h2>Na prática</h2><div id="cs"></div><div class="tip"><b>Lembre:</b> ${d.pr}</div>
+  <h2>Treinar</h2><button class="btn" data-treino="${d.id}" style="width:100%">Fazer os ${d.q.length} exercícios desta disciplina</button>
+  <h2>Vídeos</h2><div class="card links">${d.v.map(v=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[1])}" target="_blank" rel="noopener">${v[0]}<span>YouTube ›</span></a>`).join('')}</div>
+  <h2>Fontes confiáveis</h2><div class="card"><ul class="fon">${d.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`},
+treinar(){
+  return `<h1>Treinar</h1><p class="sub">Responda e veja na hora por que está certo ou errado.</p>${discSel('qd',qd)}<label class="chk"><input type="checkbox" id="qe"${errOnly?' checked':''}> Só as que errei</label><div id="qz"></div>`},
+memorizar(){
+  const c=fl[fi];
+  return `<h1>Memorizar</h1><p class="sub">Tente lembrar antes de ver a resposta.</p>${discSel('fd',fd)}<label class="chk"><input type="checkbox" id="fo"${fOnly?' checked':''}> Só os que preciso revisar</label>
+  ${c?`<div class="fc" id="fc"><div class="k">${fi+1} de ${fl.length} · ${esc(c.d)}</div><div class="fr">${c.f}</div></div><div class="row" id="fcb"><button class="btn" data-fc="ver">Ver resposta</button></div>`:`<div class="card"><p class="qp" style="margin:0">Tudo fixado por aqui! Desmarque o filtro para rever.</p></div>`}`},
+organizar(){
+  return `<h1>Organizar</h1><p class="sub">Estudos e compromissos da semana no mesmo lugar.</p>
+  <div class="card tm"><b id="tm">25:00</b><div id="tml" class="sub" style="margin:0">Modo foco: 25 min de estudo, 5 de pausa</div><div class="row"><button class="btn" id="tmb" data-tm="go">Iniciar</button><button class="btn alt" data-tm="reset">Zerar</button></div></div>
+  <h2>Tarefas da semana</h2><div class="card"><form class="add" id="fadd"><input class="field" id="nx" placeholder="Nova tarefa" aria-label="Nova tarefa" required><select class="field" id="nd" aria-label="Dia">${DIAS.map(d=>`<option>${d}</option>`).join('')}</select><button class="btn">Adicionar tarefa</button></form>
+  ${S.t.map((t,i)=>[t,i]).sort((a,b)=>DIAS.indexOf(a[0].d)-DIAS.indexOf(b[0].d)).map(([t,i])=>`<div class="item${t.ok?' done':''}"><input type="checkbox" id="tk${i}" data-t="${i}"${t.ok?' checked':''}><label for="tk${i}"><span>${esc(t.x)}</span></label><span class="day">${esc(t.d)}</span><button class="del" data-del="${i}" aria-label="Excluir">×</button></div>`).join('')}</div>
+  <h2>Caderno de dúvidas</h2><p class="sub" style="margin-top:-4px">Anote o que não entendeu e leve para o professor ou monitor.</p><div class="card"><form id="fdu" style="display:grid;gap:8px;margin-bottom:6px"><textarea class="field" id="dx" rows="2" placeholder="Qual é a sua dúvida?" aria-label="Sua dúvida" required></textarea><button class="btn">Salvar dúvida</button></form>
+  ${S.du.length?S.du.map((u,i)=>`<div class="item${u.ok?' done':''}"><input type="checkbox" id="du${i}" data-du="${i}"${u.ok?' checked':''} aria-label="Resolvida"><label for="du${i}"><span>${esc(u.x)}</span>${u.ok?'<small>resolvida</small>':''}</label><button class="del" data-dd="${i}" aria-label="Excluir">×</button></div>`).join(''):'<p class="sub" style="margin:8px 0 0">Nenhuma dúvida anotada ainda.</p>'}</div>`}};
+
+/* ---------- MODO FOCO ---------- */
+const TM={left:1500,run:false,end:0,foco:true,h:null};
+function tdraw(){const el=$('tm');if(!el)return;const s=Math.max(0,Math.ceil(TM.left));el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('tml').textContent=TM.foco?'Modo foco: 25 min de estudo, 5 de pausa':'Pausa: levante e beba água';$('tmb').textContent=TM.run?'Pausar':'Iniciar'}
+function tgo(){
+  if(TM.run){clearInterval(TM.h);TM.left=(TM.end-Date.now())/1000;TM.run=false;tdraw();return}
+  TM.end=Date.now()+TM.left*1000;TM.run=true;
+  TM.h=setInterval(()=>{TM.left=(TM.end-Date.now())/1000;if(TM.left<=0){clearInterval(TM.h);TM.run=false;TM.foco=!TM.foco;TM.left=TM.foco?1500:300}tdraw()},500);tdraw();
+}
+
+/* ---------- RENDER ---------- */
+function pickTooth(k){document.querySelectorAll('#dente [data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));$('mi').innerHTML=`<div class="tip" style="margin-top:4px"><b>${DENTE[k][0]==='Lig. periodontal'?'Ligamento periodontal':DENTE[k][0]}:</b> ${DTX[k]}</div>`}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('main').innerHTML=V[view]()+'<p class="note">Protótipo com conteúdo de exemplo. Confira sempre na bibliografia da sua disciplina. Seu progresso fica salvo neste celular.</p>';
+  if(view==='estudar'&&disc){quiz($('cs'),[{id:null,q:disc.cs,d:'Caso prático'}]);if(disc.dente){pickTooth('esmalte');$('dente').addEventListener('click',e=>{const el=e.target.closest('[data-k]');if(el)pickTooth(el.dataset.k)})}}
+  if(view==='treinar'){const go=()=>{qd=$('qd').value;errOnly=$('qe').checked;quiz($('qz'),itens(qd?C().d.filter(d=>d.id===qd):C().d).filter(x=>!errOnly||S.a[x.id]===false),errOnly?'Nenhuma questão errada para refazer.':'')};$('qd').onchange=go;$('qe').onchange=go;go()}
+  if(view==='memorizar'){$('fd').onchange=e=>{fd=e.target.value;buildCards();render()};$('fo').onchange=e=>{fOnly=e.target.checked;buildCards();render()}}
+  if(view==='organizar'){tdraw();
+    $('fadd').onsubmit=e=>{e.preventDefault();const x=$('nx').value.trim();if(!x)return;S.t.push({x,d:$('nd').value,ok:false});save();render()};
+    $('fdu').onsubmit=e=>{e.preventDefault();const x=$('dx').value.trim();if(!x)return;S.du.unshift({x,ok:false});save();render()}}
+}
+function go(v){view=v;if(v==='memorizar')buildCards();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='estudar')disc=null;go(b.dataset.v)};
+$('main').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='estudar')disc=null;go(g.dataset.go);return}
+  const d=e.target.closest('[data-d]');if(d){disc=C().d.find(x=>x.id===d.dataset.d);go('estudar');return}
+  if(e.target.closest('[data-back]')){disc=null;render();window.scrollTo(0,0);return}
+  const tr=e.target.closest('[data-treino]');if(tr){qd=tr.dataset.treino;errOnly=false;go('treinar');return}
+  const fc=e.target.closest('[data-fc]');if(fc){const a=fc.dataset.fc,c=fl[fi];
+    if(a==='ver'){$('fc').insertAdjacentHTML('beforeend',`<div class="vs">${c.v}</div>`);$('fcb').innerHTML='<button class="btn alt" data-fc="rev">Revisar de novo</button><button class="btn" data-fc="sei">Já sei</button>';return}
+    S.c[c.id]=a;save();if(fOnly&&a==='sei')fl.splice(fi,1);else fi++;if(fi>=fl.length)fi=0;render();return}
+  const tm=e.target.closest('[data-tm]');if(tm){if(tm.dataset.tm==='go')tgo();else{clearInterval(TM.h);TM.run=false;TM.foco=true;TM.left=1500;tdraw()}return}
+  const x=e.target.closest('[data-del]');if(x){S.t.splice(+x.dataset.del,1);save();render();return}
+  const dd=e.target.closest('[data-dd]');if(dd){S.du.splice(+dd.dataset.dd,1);save();render()}
+});
+$('main').addEventListener('keydown',e=>{const el=e.target.closest('#dente .lb');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickTooth(el.dataset.k)}});
+$('main').addEventListener('change',e=>{
+  const c=e.target.closest('[data-t]');if(c){S.t[+c.dataset.t].ok=c.checked;save();render();return}
+  const u=e.target.closest('[data-du]');if(u){S.du[+u.dataset.du].ok=u.checked;save();render()}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view)go(h)});
+const h0=location.hash.slice(1);view=V[h0]?h0:'inicio';
+buildCards();render();
+}
+</script>
+</body>
+</html>
