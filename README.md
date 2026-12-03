@@ -37,5 +37,3 @@ O projeto partiu de um questionário aplicado a uma estudante do 2º período de
 | Imagens interativas | Imagem interativa (ex.: corte do dente em Histologia Oral) |
 | Exercícios com correção | **Treinar**: questões comentadas e opção "Só as que errei" |
 | Conciliar estudos e rotina | **Organizar**: agenda da semana e modo foco (25 min + 5 min de pausa) |
-
-O site traz conteúdo de exemplo de quatro cursos: Odontologia, Direito, Enfermagem e Administração, com três disciplinas cada.
