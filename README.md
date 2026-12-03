@@ -39,10 +39,3 @@ O projeto partiu de um questionário aplicado a uma estudante do 2º período de
 | Conciliar estudos e rotina | **Organizar**: agenda da semana e modo foco (25 min + 5 min de pausa) |
 
 O site traz conteúdo de exemplo de quatro cursos: Odontologia, Direito, Enfermagem e Administração, com três disciplinas cada.
-
-## Tecnologias
-
-- HTML, CSS e JavaScript puros, em um único arquivo (`index.html`)
-- Sem instalação, sem servidor e sem banco de dados
-- O progresso do aluno fica salvo no próprio navegador (`localStorage`)
-- Layout mobile-first, com tema claro e escuro automático
